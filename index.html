@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GateCraft Lite - Digital Logic Simulator</title>
+  <meta name="description" content="GateCraft Lite: place and wire logic gates, simulate feedback circuits with a double-buffered tick engine, and save circuits as JSON. Pure HTML, CSS and JavaScript.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="12" height="12" fill="#7b5232"/>
+          <rect width="12" height="4" fill="#62c23b"/>
+          <rect y="4" width="2" height="1" fill="#62c23b"/>
+          <rect x="5" y="4" width="2" height="1" fill="#62c23b"/>
+          <rect x="9" y="4" width="3" height="1" fill="#62c23b"/>
+          <rect x="2" y="7" width="1" height="1" fill="#5e3d24"/>
+          <rect x="8" y="8" width="1" height="1" fill="#5e3d24"/>
+          <rect x="4" y="10" width="1" height="1" fill="#5e3d24"/>
+          <rect x="10" y="6" width="1" height="1" fill="#5e3d24"/>
+          <rect x="5" y="6" width="2" height="2" fill="#ff3b2f"/>
+        </svg>
+        <div>
+          <h1>GateCraft</h1>
+          <p>Build logic circuits block by block.</p>
+        </div>
+      </div>
+      <div class="chips" aria-live="polite">
+        <span class="chip"><b>Tick</b> <span id="chipTick">0</span></span>
+        <span class="chip mode" id="chipMode">Running</span>
+        <span class="chip"><b>Blocks</b> <span id="chipBlocks">0</span></span>
+        <span class="chip"><b>Wires</b> <span id="chipWires">0</span></span>
+      </div>
+    </header>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Blocks</h2>
+        <button type="button" class="btn wide" id="selectBtn" title="Stop placing and go back to select and drag">Select and move</button>
+        <div class="palette" id="palette"></div>
+        <button type="button" class="btn wide danger" id="deleteBtn" disabled title="Delete the selected block and all its wires (Delete key)">Delete selected</button>
+      </section>
+
+      <section class="panel">
+        <h2>Presets</h2>
+        <div class="stack">
+          <button type="button" class="btn wide gold" data-preset="adder">Load Half Adder</button>
+          <button type="button" class="btn wide gold" data-preset="latch">Load SR Latch</button>
+          <button type="button" class="btn wide gold" data-preset="osc">Load Oscillator</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>File</h2>
+        <div class="stack">
+          <button type="button" class="btn wide" id="exportBtn">Export JSON</button>
+          <button type="button" class="btn wide" id="importBtn">Import JSON</button>
+          <button type="button" class="btn wide danger" id="clearBtn">Clear board</button>
+        </div>
+        <p class="note" id="saveStamp">Autosaves to this browser after every change.</p>
+      </section>
+    </aside>
+
+    <main class="stage">
+      <div class="board-frame">
+        <div class="board-wrap" id="boardWrap">
+          <svg id="board" role="application" aria-label="Circuit board, 28 by 18 grid"></svg>
+        </div>
+        <div class="empty" id="empty" hidden>
+          <h3>The board is empty</h3>
+          <p>Pick a block on the left and click the grid to place it, or load a preset.</p>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <p class="hint" id="hint"></p>
+    </main>
+
+    <footer class="dock">
+      <div class="controls">
+        <h2>Simulation</h2>
+        <div class="row">
+          <button type="button" class="btn go" id="playBtn">Pause</button>
+          <button type="button" class="btn" id="stepBtn" title="Pause and run exactly one tick (. key)">Step</button>
+        </div>
+        <label class="speed" for="speed">
+          <span>Speed <b id="speedLabel">5 ticks/s</b></span>
+          <input type="range" id="speed" min="1" max="30" value="5">
+        </label>
+        <div class="row">
+          <button type="button" class="btn" id="undoBtn" disabled>Undo</button>
+          <button type="button" class="btn" id="redoBtn" disabled>Redo</button>
+        </div>
+      </div>
+      <div class="scope-wrap">
+        <h2>Timing diagram</h2>
+        <canvas id="scope" aria-label="Live timing diagram of toggle, clock and LED signals"></canvas>
+      </div>
+    </footer>
+  </div>
+
+  <input type="file" id="fileInput" accept="application/json,.json" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
