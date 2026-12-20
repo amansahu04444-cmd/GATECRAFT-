@@ -7,7 +7,7 @@ Built for Script Wars 2026, Task 05, with **pure HTML, CSS and JavaScript**. No 
 The look is Minecraft blocks meets neo-brutalism: textured pixel blocks, thick black borders, hard offset shadows, redstone-red for HIGH signals, on a dark IDE layout.
 
 > **Screenshots / recording:** add your own capture here before submitting, for example `![GateCraft](screenshot.png)`.
-> **Live site:** add your deployed link here.
+> **Live site:**
 > ##Live Demo
 > https://gatecraft-lite-beta.vercel.app/
 > 
